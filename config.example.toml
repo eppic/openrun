@@ -1,0 +1,78 @@
+# openrun example configuration
+#
+# Rules here win over the xdg-open defaults (xdg-mime). Anything without a rule
+# uses xdg-open's settings.
+#
+# A rule maps a type to a command:
+#   .ext        [open.ext]     exe = "wine"
+#   mime type   [open.mime]    "image/*" = "loupe"
+#   URL scheme  [open.scheme]  https = "firefox"
+#
+# In commands, {} is replaced by the file or URL; without {} it is appended.
+# $VARS are expanded (e.g. "$EDITOR"). A value can also be a desktop entry
+# ("org.gnome.Loupe.desktop") or one of these:
+#   "@terminal"       run the file itself in a new terminal window
+#   "@terminal CMD"   run CMD in a new terminal window
+#   "@exec"           run the file itself in the background
+#   "@xdg"            skip openrun's rules and built-ins, use xdg-open's default
+#
+# [run.*] rules are used by `run` first; then `run` falls back to [open.*].
+# Change rules from the command line: open -d .exe wine / open -u .exe / open -l
+
+[settings]
+# Terminal for new windows and tabs when openrun is not started from a terminal.
+# terminal = "ghostty"
+# Pick with fzf (or show suggestions) when a target is not found.
+fuzzy = true
+# Keep terminal windows open after the program ends (press Enter to close).
+hold = true
+
+[open.ext]
+bat = "wine"
+exe = "wine"
+msi = "wine"
+sh = "@terminal"
+
+[open.mime]
+# "image/*" = "loupe"
+# "text/plain" = "$EDITOR"
+
+[open.scheme]
+# https = "firefox"
+
+[run.ext]
+bat = "wine"
+exe = "wine"
+msi = "wine"
+js = "node"
+pl = "perl"
+py = "python3"
+rb = "ruby"
+
+[run.mime]
+# "text/*" = "less"
+
+# Aliases: `open gh:eppic/openrun` or `open yt: lofi hip hop`.
+# In URLs, {} is percent-encoded (spaces, &, #, ? ...) and {raw} is inserted as is.
+# Other aliases are commands; the text becomes a single argument (no shell).
+[alias]
+aur = "https://aur.archlinux.org/packages?K={}"
+ddg = "https://duckduckgo.com/?q={}"
+gh = "https://github.com/{raw}"
+man = "@terminal man {}"
+wiki = "https://en.wikipedia.org/w/index.php?search={}"
+yt = "https://www.youtube.com/results?search_query={}"
+
+# Terminals (experimental). Built in: kitty, wezterm, ghostty, konsole,
+# gnome-terminal, ptyxis, xfce4-terminal, tilix, kgx, blackbox-terminal,
+# cosmic-term, foot, alacritty, starch-console, xdg-terminal-exec.
+# Override one or add your own. {cmd} is the command with its arguments,
+# {cmd_str} the same as one quoted string, {cwd} the working directory.
+# [terminals.my-terminal]
+# detect = ["my-terminal"]
+# window = ["my-terminal", "-e", "{cmd}"]
+# tab = ["my-terminal", "--new-tab", "-e", "{cmd}"]
+
+# Editors for `open file:line`. {file}, {line} and {col} are filled in.
+# [editors.my-editor]
+# line = ["--goto", "{file}:{line}"]
