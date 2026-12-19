@@ -2,6 +2,7 @@
 name = "openrun"
 version = "0.1.0"
 edition = "2024"
+license = "GPL-3.0-or-later"
 description = "open and run: a better xdg-open and ./ for the terminal"
 repository = "https://github.com/eppic/openrun"
 readme = "README.md"

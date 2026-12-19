@@ -5,7 +5,7 @@ pkgrel=1
 pkgdesc='open and run: a better xdg-open and ./ for the terminal'
 arch=('x86_64' 'aarch64')
 url='https://github.com/eppic/openrun'
-license=('unknown')
+license=('GPL-3.0-or-later')
 depends=('gcc-libs' 'glibc' 'xdg-utils')
 makedepends=('cargo')
 optdepends=(
@@ -37,6 +37,7 @@ check() {
 package() {
   cd "$pkgname-$pkgver"
   make install-files DESTDIR="$pkgdir" PREFIX=/usr
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
   install -Dm644 config.example.toml "$pkgdir/usr/share/doc/$pkgname/config.example.toml"
 }

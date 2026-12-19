@@ -20,6 +20,7 @@ This installs `openrun`, the `open` and `run` commands, and shell completions fo
 bash and zsh. On Arch, use the `PKGBUILD`.
 
 For zsh, add `~/.local/share/zsh/site-functions` to your `fpath` (user install only).
+The zsh completions are untested.
 
 fish has its own `open` function. The install adds a function that replaces it, so
 `open` uses openrun.
@@ -184,8 +185,12 @@ The install sets them up. To load them by hand:
 ```sh
 openrun completions fish | source          # fish
 source <(openrun completions bash)         # bash
-source <(openrun completions zsh)          # zsh
+source <(openrun completions zsh)          # zsh (untested)
 ```
 
 They complete flags, files, programs, aliases, apps for `-a`, and types for `-d`. After a
 program name they hand over to that program's own completions (`run git sta<Tab>`).
+
+## License
+
+GPL-3.0-or-later. See [LICENSE](LICENSE).
