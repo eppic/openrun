@@ -11,7 +11,7 @@ ZSH_COMPLETIONS ?= $(DATADIR)/zsh/site-functions
 
 BIN := target/release/openrun
 
-.PHONY: all build test install install-files uninstall clean
+.PHONY: all build test install install-files check-path uninstall clean
 
 all: build
 
@@ -21,7 +21,7 @@ build:
 test:
 	cargo test --locked
 
-install: build install-files
+install: build install-files check-path
 
 # Installs an existing build without building (used by the PKGBUILD).
 install-files:
@@ -38,6 +38,17 @@ install-files:
 	ln -sf openrun $(DESTDIR)$(BASH_COMPLETIONS)/open
 	ln -sf openrun $(DESTDIR)$(BASH_COMPLETIONS)/run
 	$(BIN) completions zsh > $(DESTDIR)$(ZSH_COMPLETIONS)/_openrun
+
+# Warns if the install directory is not in PATH (for example ~/.local/bin in fish).
+check-path:
+	@case ":$$PATH:" in \
+		*":$(BINDIR):"*|*":$(BINDIR)/:"*) ;; \
+		*) echo ""; \
+		   echo "warning: $(BINDIR) is not in your PATH, so open, run and openrun won't be found."; \
+		   echo "  fish:     fish_add_path $(BINDIR)"; \
+		   echo "  bash/zsh: add  export PATH=\"$(BINDIR):\$$PATH\"  to ~/.bashrc or ~/.zshrc"; \
+		   echo "Then open a new shell." ;; \
+	esac
 
 uninstall:
 	rm -f $(DESTDIR)$(BINDIR)/openrun $(DESTDIR)$(BINDIR)/open $(DESTDIR)$(BINDIR)/run

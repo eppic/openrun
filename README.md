@@ -16,6 +16,10 @@ make install                  # for your user, into ~/.local
 sudo make install PREFIX=/usr # system-wide
 ```
 
+`~/.local/bin` is the standard place for a user's own programs, so no root is needed.
+Some shells (fish, for example) don't add it to `PATH` by default; `make install` warns
+if it is missing.
+
 This installs `openrun`, the `open` and `run` commands, and shell completions for fish,
 bash and zsh. On Arch, use the `PKGBUILD`.
 
