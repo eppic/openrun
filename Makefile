@@ -1,5 +1,6 @@
-# Installs for the current user by default (~/.local).
-# System-wide: sudo make install PREFIX=/usr
+# Arch Linux: make pkg builds a pacman package from HEAD and installs it.
+# Other systems: sudo make install PREFIX=/usr/local
+# Only for the current user: make install (into ~/.local)
 PREFIX ?= $(HOME)/.local
 DESTDIR ?=
 BINDIR ?= $(PREFIX)/bin
@@ -11,7 +12,13 @@ ZSH_COMPLETIONS ?= $(DATADIR)/zsh/site-functions
 
 BIN := target/release/openrun
 
-.PHONY: all build test install install-files check-path uninstall clean
+# Package version for make pkg: the Cargo version plus the commit, so pacman
+# sees every new commit as an update (for example 0.1.0.r3.gd6a76fa).
+PKGDIR := target/pkg
+VERSION = $(shell sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n1)
+PKGVER = $(VERSION).r$(shell git rev-list --count HEAD).g$(shell git rev-parse --short HEAD)
+
+.PHONY: all build test install install-files check-path uninstall pkg clean
 
 all: build
 
@@ -57,6 +64,18 @@ uninstall:
 	rm -f $(DESTDIR)$(BASH_COMPLETIONS)/openrun $(DESTDIR)$(BASH_COMPLETIONS)/open \
 		$(DESTDIR)$(BASH_COMPLETIONS)/run
 	rm -f $(DESTDIR)$(ZSH_COMPLETIONS)/_openrun
+
+# Builds a pacman package from the committed state (HEAD) and installs it with
+# makepkg -si. It builds in target/pkg, so makepkg's src/ does not clash with ours.
+pkg:
+	@if [ -n "$$(git status --porcelain)" ]; then \
+		echo "note: uncommitted changes are not in the package, only HEAD is."; \
+	fi
+	rm -rf $(PKGDIR)
+	mkdir -p $(PKGDIR)
+	git archive --prefix=openrun-$(PKGVER)/ -o $(PKGDIR)/openrun-$(PKGVER).tar.gz HEAD
+	sed 's/^pkgver=.*/pkgver=$(PKGVER)/' PKGBUILD > $(PKGDIR)/PKGBUILD
+	cd $(PKGDIR) && makepkg -si $(MAKEPKG_FLAGS)
 
 clean:
 	cargo clean
