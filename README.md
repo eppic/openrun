@@ -11,17 +11,32 @@ Both use your xdg-open settings, and your own rules come first.
 
 ## Install
 
+### Arch Linux
+
 ```sh
-make install                  # for your user, into ~/.local
-sudo make install PREFIX=/usr # system-wide
+make pkg                     # build a pacman package from this checkout and install it
+sudo pacman -R openrun       # remove it again
+```
+
+`make pkg` packs the committed state (`HEAD`), builds it with the `PKGBUILD` in
+`target/pkg` and installs it with `makepkg -si`, so pacman owns the files in `/usr`.
+The package version includes the commit (for example `0.1.0.r4.g1a2b3c4`), so running
+`make pkg` again after new commits is an update. Uncommitted changes are not included.
+Extra flags go to makepkg: `make pkg MAKEPKG_FLAGS=--nocheck`.
+
+### Other systems
+
+```sh
+sudo make install PREFIX=/usr/local # system-wide
+make install                        # only for your user, into ~/.local
 ```
 
 `~/.local/bin` is the standard place for a user's own programs, so no root is needed.
 Some shells (fish, for example) don't add it to `PATH` by default; `make install` warns
-if it is missing.
+if it is missing. `make uninstall` (with the same `PREFIX`) removes it.
 
-This installs `openrun`, the `open` and `run` commands, and shell completions for fish,
-bash and zsh. On Arch, use the `PKGBUILD`.
+Each way installs `openrun`, the `open` and `run` commands, and shell completions for
+fish, bash and zsh.
 
 For zsh, add `~/.local/share/zsh/site-functions` to your `fpath` (user install only).
 The zsh completions are untested.

@@ -8,6 +8,8 @@ url='https://github.com/eppic/openrun'
 license=('GPL-3.0-or-later')
 depends=('gcc-libs' 'glibc' 'xdg-utils')
 makedepends=('cargo')
+# Release builds carry no debug info, so skip the empty openrun-debug package.
+options=('!debug')
 optdepends=(
   'fzf: pick a file when a target is not found'
   'glib2: show files in the file manager (open --reveal)'
