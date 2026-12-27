@@ -161,7 +161,7 @@ started from a launcher), it uses `$OPENRUN_TERMINAL`, `terminal` in `[settings]
 | ptyxis | yes |
 | xfce4-terminal | yes |
 | tilix | yes (as a session) |
-| starch-console | yes (`--new-tab`, may change) |
+| dconsole | yes (`--new-tab`, may change) |
 | kgx, blackbox-terminal, cosmic-term, foot, alacritty | no, a window opens |
 
 Each terminal is a small template, and you can change it or add your own:

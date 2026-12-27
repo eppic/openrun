@@ -169,10 +169,10 @@ pub fn builtin() -> Vec<Profile> {
             None,
         ),
         p(
-            "starch-console",
-            &["starch-console"],
-            &["starch-console", "-e", "{cmd}"],
-            Some(&["starch-console", "--new-tab", "-e", "{cmd}"]),
+            "dconsole",
+            &["dconsole"],
+            &["dconsole", "-e", "{cmd}"],
+            Some(&["dconsole", "--new-tab", "-e", "{cmd}"]),
         ),
         p(
             "xdg-terminal-exec",
@@ -357,7 +357,7 @@ mod tests {
     fn config_overrides_profiles() {
         let mut cfg = Config::default();
         cfg.terminals.insert(
-            "starch-console".into(),
+            "dconsole".into(),
             TerminalConfig {
                 tab: Some(vec!["sc".into(), "--tab".into(), "{cmd}".into()]),
                 ..Default::default()
@@ -371,9 +371,9 @@ mod tests {
             },
         );
         let list = profiles(&cfg);
-        let sc = by_name(&list, "starch-console").unwrap();
+        let sc = by_name(&list, "dconsole").unwrap();
         assert_eq!(sc.tab.unwrap()[1], "--tab");
-        assert_eq!(sc.window[0], "starch-console");
+        assert_eq!(sc.window[0], "dconsole");
         assert_eq!(list[0].name, "myterm");
         assert_eq!(
             by_name(&list, "/usr/bin/wezterm-gui").unwrap().name,

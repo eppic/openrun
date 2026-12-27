@@ -65,7 +65,7 @@ yt = "https://www.youtube.com/results?search_query={}"
 
 # Terminals (experimental). Built in: kitty, wezterm, ghostty, konsole,
 # gnome-terminal, ptyxis, xfce4-terminal, tilix, kgx, blackbox-terminal,
-# cosmic-term, foot, alacritty, starch-console, xdg-terminal-exec.
+# cosmic-term, foot, alacritty, dconsole, xdg-terminal-exec.
 # Override one or add your own. {cmd} is the command with its arguments,
 # {cmd_str} the same as one quoted string, {cwd} the working directory.
 # [terminals.my-terminal]
